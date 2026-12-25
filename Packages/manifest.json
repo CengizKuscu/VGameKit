@@ -1,22 +1,21 @@
 {
   "dependencies": {
-    "com.cysharp.messagepipe": "1.8.1",
-    "com.cysharp.messagepipe.vcontainer": "1.8.1",
-    "com.cysharp.unitask": "2.5.10",
-    "com.gameanalytics.sdk": "7.10.5",
-    "com.google.ads.mobile": "10.3.0",
-    "com.google.external-dependency-manager": "1.2.186",
-    "com.unity.ai.navigation": "2.0.11",
-    "com.unity.collab-proxy": "2.11.4",
-    "com.unity.ide.rider": "3.0.39",
-    "com.unity.ide.visualstudio": "2.0.27",
-    "com.unity.inputsystem": "1.18.0",
-    "com.unity.multiplayer.center": "1.0.1",
-    "com.unity.render-pipelines.universal": "17.3.0",
-    "com.unity.test-framework": "1.6.0",
-    "com.unity.timeline": "1.8.10",
-    "com.unity.ugui": "2.0.0",
-    "jp.hadashikick.vcontainer": "1.17.0",
+    "com.cysharp.messagepipe": "https://github.com/Cysharp/MessagePipe.git?path=src/MessagePipe.Unity/Assets/Plugins/MessagePipe#2.0.0",
+    "com.cysharp.messagepipe.vcontainer": "https://github.com/Cysharp/MessagePipe.git?path=src/MessagePipe.Unity/Assets/Plugins/MessagePipe.VContainer#2.0.0",
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.12",
+    "com.unity.ai.navigation": "2.0.17",
+    "com.unity.collab-proxy": "2.15.0",
+    "com.unity.external-dependency-manager": "2.2.0",
+    "com.unity.ide.rider": "3.1.3",
+    "com.unity.ide.visualstudio": "2.0.31",
+    "com.unity.inputsystem": "6.7.0",
+    "com.unity.multiplayer.center": "3.0.0",
+    "com.unity.render-pipelines.universal": "17.7.0",
+    "com.unity.test-framework": "1.9.0",
+    "com.unity.timeline": "6.7.0",
+    "com.unity.ugui": "2.7.0",
+    "jillejr.newtonsoft.json-for-unity": "https://github.com/jilleJr/Newtonsoft.Json-for-Unity.git#13.0.102",
+    "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.20.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
@@ -29,13 +28,19 @@
     "com.unity.modules.imageconversion": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.localizationruntime": "1.0.0",
     "com.unity.modules.particlesystem": "1.0.0",
     "com.unity.modules.physics": "1.0.0",
     "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.physicscore2d": "1.0.0",
     "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.smartstrings": "1.0.0",
+    "com.unity.modules.spritemask": "1.0.0",
     "com.unity.modules.terrain": "1.0.0",
     "com.unity.modules.terrainphysics": "1.0.0",
+    "com.unity.modules.tetgen": "1.0.0",
     "com.unity.modules.tilemap": "1.0.0",
+    "com.unity.modules.timelinefoundation": "1.0.0",
     "com.unity.modules.ui": "1.0.0",
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.umbra": "1.0.0",
@@ -48,22 +53,7 @@
     "com.unity.modules.vectorgraphics": "1.0.0",
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
-    "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0",
-    "jillejr.newtonsoft.json-for-unity": "13.0.102"
-  },
-  "scopedRegistries": [
-    {
-      "name": "package.openupm.com",
-      "url": "https://package.openupm.com",
-      "scopes": [
-        "com.cysharp",
-        "jp.hadashikick.vcontainer",
-        "jillejr.newtonsoft.json-for-unity",
-        "com.google",
-        "com.gameanalytics"
-      ]
-    }
-  ]
+    "com.unity.modules.xr": "1.0.0"
+  }
 }
