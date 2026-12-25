@@ -4,7 +4,7 @@
 
 VGameKit iki ayrı assembly-definition modülüne ayrılmıştır. Her modülün kendine özgü paket bağımlılıkları vardır. Bu rehber, Unity 6 projesine nasıl ekleneceğini adım adım açıklar.
 
-**Ön Koşullar:** Unity 6000.3.7f1, OpenUPM CLI veya manuel `manifest.json` düzenleme.
+**Ön Koşullar:** Unity 6000.7.1f1, OpenUPM CLI veya manuel `manifest.json` düzenleme.
 
 ---
 

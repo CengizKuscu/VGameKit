@@ -3,7 +3,7 @@
 This playbook keeps autonomous agents aligned when working inside this repo. Unity projects punish improvisation — follow it precisely.
 
 ## Project Snapshot
-- **Engine**: Unity 6000.3.7f1 (`ProjectSettings/ProjectVersion.txt`, revision `696ec25a53d1`).
+- **Engine**: Unity 6000.7.1f1 (`ProjectSettings/ProjectVersion.txt`, revision `d6f3d73be958`).
 - **Language**: C# 9, .NET 4.7.1 (Unity Mono), one asmdef per module under `Assets/VGameKit*`.
 - **Key deps**: VContainer 1.17.0 (DI), MessagePipe 1.8.1 (pub/sub), UniTask 2.5.10 (async).
 - **Compile symbols**:
@@ -29,7 +29,7 @@ dotnet format VGameKit.sln --verify-no-changes  # drop flag to apply fixes
 python3 scripts/publish_wiki.py --dry-run       # wiki validation
 
 # Unity player build (macOS)
-/Applications/Unity/Hub/Editor/6000.3.7f1/Unity.app/Contents/MacOS/Unity \
+/Applications/Unity/Hub/Editor/6000.7.1f1/Unity.app/Contents/MacOS/Unity \
   -batchmode -quit -projectPath "$PWD" -buildTarget StandaloneOSX \
   -customBuildName VGameKitDemo -logFile Logs/Editor-build.log
 ```
@@ -39,12 +39,12 @@ Never delete `Library/` in a shared worktree.
 No formal test assemblies yet (`com.unity.test-framework` 1.6.0 installed but unused). When added:
 ```bash
 # Edit-mode — all tests
-/Applications/Unity/Hub/Editor/6000.3.7f1/Unity.app/Contents/MacOS/Unity \
+/Applications/Unity/Hub/Editor/6000.7.1f1/Unity.app/Contents/MacOS/Unity \
   -batchmode -quit -projectPath "$PWD" \
   -runTests -testPlatform editmode -logFile Logs/Editor-editmode.log
 
 # Single test — use unique ClassName.MethodName
-/Applications/Unity/Hub/Editor/6000.3.7f1/Unity.app/Contents/MacOS/Unity \
+/Applications/Unity/Hub/Editor/6000.7.1f1/Unity.app/Contents/MacOS/Unity \
   -batchmode -quit -projectPath "$PWD" \
   -runTests -testPlatform editmode \
   -testFilter MyTestClass.My_method_description \

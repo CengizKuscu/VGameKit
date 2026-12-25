@@ -5,13 +5,13 @@
 By the end of this tutorial you will have a minimal Unity scene with a VGameKit `AppManager` running, producing log output, and ready to host further VGameKit systems.
 
 **Time:** ~20 minutes  
-**Prerequisites:** Unity 6000.3.7f1 installed; basic C# and Unity editor knowledge; VContainer and UniTask packages available.
+**Prerequisites:** Unity 6000.7.1f1 installed; basic C# and Unity editor knowledge; VContainer and UniTask packages available.
 
 ---
 
 ## Step 1 — Create a new Unity project
 
-1. Open Unity Hub and create a **3D (Core)** project targeting Unity 6000.3.7f1.
+1. Open Unity Hub and create a **3D (Core)** project targeting Unity 6000.7.1f1.
 2. Open **Window > Package Manager** and install:
    - **VContainer** (via Git URL or OpenUPM)
    - **UniTask** (Cysharp, via Git URL)

@@ -4,7 +4,7 @@
 
 VGameKit is split into two assembly-definition modules. Each module has its own package dependencies. This guide walks through adding them to a Unity 6 project.
 
-**Prerequisites:** Unity 6000.3.7f1, OpenUPM CLI or manual `manifest.json` editing.
+**Prerequisites:** Unity 6000.7.1f1, OpenUPM CLI or manual `manifest.json` editing.
 
 ---
 

@@ -5,13 +5,13 @@
 Bu tutorial'ın sonunda, çalışan bir VGameKit `AppManager`'ına sahip minimal bir Unity sahnesi olacak; log çıktısı üretecek ve ek VGameKit sistemleri barındırmaya hazır olacak.
 
 **Süre:** ~20 dakika  
-**Ön Koşullar:** Unity 6000.3.7f1 kurulu; temel C# ve Unity editör bilgisi; VContainer ve UniTask paketleri mevcut.
+**Ön Koşullar:** Unity 6000.7.1f1 kurulu; temel C# ve Unity editör bilgisi; VContainer ve UniTask paketleri mevcut.
 
 ---
 
 ## Adım 1 — Yeni Unity projesi oluşturun
 
-1. Unity Hub'ı açın ve Unity 6000.3.7f1 hedefleyen bir **3D (Core)** projesi oluşturun.
+1. Unity Hub'ı açın ve Unity 6000.7.1f1 hedefleyen bir **3D (Core)** projesi oluşturun.
 2. **Window > Package Manager** açın ve şunları kurun:
    - **VContainer** (Git URL veya OpenUPM aracılığıyla)
    - **UniTask** (Cysharp, Git URL aracılığıyla)

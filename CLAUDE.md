@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-VGameKit is a modular Unity game development framework (Unity 6000.3.7f1) built on three pillars:
+VGameKit is a modular Unity game development framework (Unity 6000.7.1f1) built on three pillars:
 - **VContainer** (v1.17.0) — Dependency injection and object lifetime management
 - **UniTask** (v2.5.10) — Async/await for Unity (never use `System.Threading.Tasks.Task`)
 - **MessagePipe** (v1.8.1) — In-process pub/sub messaging
@@ -34,7 +34,7 @@ cd mcp-server && uv run python -m vgamekit_mcp.build_index
 
 **Unity batch-mode tests (when assemblies exist):**
 ```bash
-/Applications/Unity/Hub/Editor/6000.3.7f1/Unity.app/Contents/MacOS/Unity \
+/Applications/Unity/Hub/Editor/6000.7.1f1/Unity.app/Contents/MacOS/Unity \
   -batchmode -quit -projectPath "$PWD" \
   -runTests -testPlatform editmode \
   -testFilter MyTestClass.My_method_description \
