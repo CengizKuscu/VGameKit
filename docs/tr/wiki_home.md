@@ -26,8 +26,6 @@ Kurulum için bkz. [Modül Kurulumu](how-to/install-modules.md).
 | [Spawner Kullan](how-to/use-spawner.md) | Havuz kaydı, spawn ve geri dönüşüm |
 | [Process Flow Yönet](how-to/manage-processflows.md) | Flow oluşturma, zincirleme, iptal |
 | [Logging Yapılandır](how-to/configure-logging.md) | GKLog + derleme sembolleri |
-| [Reklam Entegrasyonu](how-to/integrate-ads.md) | Google Mobile Ads kurulumu |
-| [Analitik Entegrasyonu](how-to/integrate-analytics.md) | GameAnalytics kurulumu |
 
 ## Referans
 
@@ -43,8 +41,6 @@ Kurulum için bkz. [Modül Kurulumu](how-to/install-modules.md).
 | [Loglama](reference/api/logging.md) | GKLog / LogState |
 | [Konfigürasyon](reference/api/configuration.md) | GKConfig |
 | [Araçlar](reference/api/utilities.md) | MatrixId ve yardımcılar |
-| [Google Ads](reference/api/google-ads.md) | GoogleMobileAdsController |
-| [Game Analytics](reference/api/game-analytics.md) | GA_Initialization |
 | [JSONKit](reference/api/jsonkit.md) | JSonKit |
 
 ## Açıklama

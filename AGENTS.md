@@ -8,20 +8,15 @@ This playbook keeps autonomous agents aligned when working inside this repo. Uni
 - **Key deps**: VContainer 1.17.0 (DI), MessagePipe 1.8.1 (pub/sub), UniTask 2.5.10 (async).
 - **Compile symbols**:
   - `GAMEKIT_LOG` — gates all `GKLog` calls; set for Standalone only — add manually for Android/iOS.
-  - `GOOGLEADS_TESTDEVICE` — not in ProjectSettings; add manually per-project.
-  - `GA_ENABLED` — auto via `versionDefines` in `VGameKit.GoogleAds.Runtime.asmdef` when `com.gameanalytics.sdk` present.
-  - `VGameKIT_GA` — auto via `versionDefines` in `VGameKit.Runtime.asmdef` when `com.gameanalytics.sdk` present.
 - **Cursor/Copilot rules**: none (`.cursor/**`, `.cursorrules`, `.github/copilot-instructions.md` absent); this file is authoritative.
 
 ## Repository Layout
 ```
 Assets/VGameKit/Runtime/      Core: App, Config, Core, Log, ProcessFlows, Spawner, UI, Utilities
-Assets/VGameKit.GA/Runtime/   GameAnalytics glue
-Assets/VGameKit.GoogleAds/    Ads controllers, consent, editor tooling
 Assets/VGameKit.IO/Runtime/   JSonKit serialization helpers
 Assets/Demo/                  Example scopes, managers, scenes (SampleScene.unity)
 docs/en/ + docs/tr/           Bilingual Diátaxis docs — always edit both languages together
-scripts/publish_wiki.py       Flat-file wiki builder; --dry-run must output 63 pages, 0 errors
+scripts/publish_wiki.py       Flat-file wiki builder; --dry-run must output 55 pages, 0 errors
 ProjectSettings/, Packages/   Unity-managed — do not hand-edit
 ```
 
@@ -134,7 +129,7 @@ Args with data: implement `IProcessFlowArgs` directly as a class. `BaseProcessFl
 Environment values → `GKConfig` ScriptableObjects. JSON persistence → `JSonKit`. Mark Unity fields `[SerializeField] private`; avoid public fields on non-POCO types.
 
 ## Documentation
-Edit `docs/en/*` and `docs/tr/*` together. `python3 scripts/publish_wiki.py --dry-run` must output **63 pages, 0 errors**. Record new modules in `README.md` and `docs/PLAN.md`. Document every new public API, DI binding, or menu/spawner contract in both language folders.
+Edit `docs/en/*` and `docs/tr/*` together. `python3 scripts/publish_wiki.py --dry-run` must output **55 pages, 0 errors**. Record new modules in `README.md` and `docs/PLAN.md`. Document every new public API, DI binding, or menu/spawner contract in both language folders.
 
 ## Pre-PR Checklist
 1. `dotnet build VGameKit.sln` — zero warnings.

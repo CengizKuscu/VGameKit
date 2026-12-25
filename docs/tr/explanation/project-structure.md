@@ -2,7 +2,7 @@
 
 ## Genel Bakış
 
-VGameKit, Package Manager Git URL'leri aracılığıyla yüklenen dört bağımsız Unity paketi olarak yayınlanmaktadır. Bir oyun projesine yüklendiğinde paketler `Library/PackageCache/` altına gelir — **`Assets/` altında herhangi bir klasör oluşturulmaz**. Demo dahil tüm kaynak kod yalnızca bu repoda bulunur ve son kullanıcılara görünmez.
+VGameKit, Package Manager Git URL'leri aracılığıyla yüklenen iki bağımsız Unity paketi olarak yayınlanmaktadır. Bir oyun projesine yüklendiğinde paketler `Library/PackageCache/` altına gelir — **`Assets/` altında herhangi bir klasör oluşturulmaz**. Demo dahil tüm kaynak kod yalnızca bu repoda bulunur ve son kullanıcılara görünmez.
 
 ---
 
@@ -12,9 +12,7 @@ Geliştiriciler istedikleri paketleri projelerinin `Packages/manifest.json` dosy
 
 ```json
 "com.cngz.vgamekit":           "https://github.com/CengizKuscu/VGameKit.git?path=Assets/VGameKit#v0.0.5",
-"com.cngz.vgamekit.io":        "https://github.com/CengizKuscu/VGameKit.git?path=Assets/VGameKit.IO#v0.0.5",
-"com.cngz.vgamekit.ga":        "https://github.com/CengizKuscu/VGameKit.git?path=Assets/VGameKit.GA#v0.0.5",
-"com.cngz.vgamekit.googleads": "https://github.com/CengizKuscu/VGameKit.git?path=Assets/VGameKit.GoogleAds#v0.0.5"
+"com.cngz.vgamekit.io":        "https://github.com/CengizKuscu/VGameKit.git?path=Assets/VGameKit.IO#v0.0.5"
 ```
 
 Unity bunları `Library/PackageCache/` altına çözümler. Paketler Package Manager penceresinde *In Project* bölümünde görünür; assembly'lerine kendi `.asmdef` dosyalarınızdan isimle referans verirsiniz. Bu repodan hiçbir şey geliştiricinin `Assets/` klasörü altında görünmez.
@@ -28,8 +26,6 @@ Bu, kaynak reposudur. Aşağıdaki yapı yalnızca framework üzerinde çalış�
 ```
 Assets/
 ├── VGameKit/           Core runtime paket kaynağı
-├── VGameKit.GA/        GameAnalytics entegrasyon paketi kaynağı
-├── VGameKit.GoogleAds/ Google Mobile Ads entegrasyon paketi kaynağı
 ├── VGameKit.IO/        JSON kalıcılık paketi kaynağı
 └── Demo/               Entegrasyon smoke-test; paket olarak yayınlanmaz
 
@@ -64,18 +60,6 @@ scripts/                Geliştirici araçları (ör. publish_wiki.py)
 | `GKConfig` | Ortam config'i için ScriptableObject |
 | `MatrixId` | Bileşik tanımlayıcı değer tipi |
 
-Core runtime, entegrasyon paketlerine (`VGameKit.GA`, `VGameKit.GoogleAds`) **hiçbir bağımlılığı yoktur**. Bu paketler core'a referans verir, tersi değil.
-
-### VGameKit.GoogleAds
-
-Google Mobile Ads SDK'yı sarar. Temel sınıflar: `GoogleMobileAdsController`, `GoogleMobileAdsConsentController`, `AdsIds`, `BannerAds`, `InterstitialAds`, `RewardedAds`.
-`GOOGLEADS_TESTDEVICE` (test cihaz modu) ve Google Mobile Ads SDK varlığıyla korunur.
-
-### VGameKit.GA
-
-GameAnalytics SDK'yı sarar. Temel sınıf: `GA_Initialization`.
-`GA_ENABLED` ile korunur. Kod tabanındaki tüm GA event çağrıları `#if GA_ENABLED` içinde sarılıdır.
-
 ### VGameKit.IO
 
 JSON yardımcıları. Temel sınıf: `JSonKit` (Newtonsoft destekli okuma/yazma).
@@ -97,8 +81,6 @@ Kayıt oyunu kalıcılığı ve config serileştirme için kullanılır.
 |---|---|
 | `VGameKit` (core) | `VGameKit.Runtime.*` |
 | `VGameKit.IO` | `VGameKit.IO.Runtime` |
-| `VGameKit.GA` | `VGameKit.GA.Runtime` |
-| `VGameKit.GoogleAds` | `VGameKit.GoogleAds.Runtime` |
 
 `Demo/`'daki oyuna özgü kod kendi namespace'ini kullanır (ör. `VGameKit.Demo`). Oyun kodunu `VGameKit.Runtime` namespace'ine koymayın.
 
@@ -107,7 +89,6 @@ Kayıt oyunu kalıcılığı ve config serileştirme için kullanılır.
 ## Kaçınılması gerekenler
 
 - **Tüketen projelerde `Assets/` altında VGameKit klasörü beklemek**: paketler `Library/PackageCache/` altındadır — paket kaynağını `Assets/` altına kopyalamayın.
-- **Core'dan entegrasyon assembly'lerine referans vermek**: core bağımsız kalmalıdır.
 - **`ProjectSettings/` veya `Packages/manifest.json`'ı elle düzenlemek**: Unity Editor veya Package Manager UI kullanın.
 - **`VGameKit.Runtime`'a oyuna özgü mantık yerleştirmek**: core'u genel tutun; uygulama düzeyi alt sınıflarında özelleştirin.
 

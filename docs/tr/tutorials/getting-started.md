@@ -27,7 +27,7 @@ VGameKit modüllerini **Package Manager > + > Add package from Git URL** aracıl
 }
 ```
 
-JSON kalıcılığı, reklam veya analitik desteği için isteğe bağlı modülleri de ekleyin — Git URL'lerinin tam listesi için [VGameKit Modülleri Nasıl Kurulur](../how-to/install-modules.md) rehberine bakın.
+JSON kalıcılığı için isteğe bağlı IO modülünü de ekleyin — Git URL'lerinin tam listesi için [VGameKit Modülleri Nasıl Kurulur](../how-to/install-modules.md) rehberine bakın.
 
 ---
 

@@ -74,8 +74,6 @@ FILE_MAP: dict[str, str] = {
     "en/reference/api/logging.md": "en-Reference-Logging",
     "en/reference/api/configuration.md": "en-Reference-Configuration",
     "en/reference/api/utilities.md": "en-Reference-Utilities",
-    "en/reference/api/google-ads.md": "en-Reference-Google-Ads",
-    "en/reference/api/game-analytics.md": "en-Reference-Game-Analytics",
     "en/reference/api/jsonkit.md": "en-Reference-JSONKit",
     # ── EN How-to ───────────────────────────────────────────────────────────
     "en/how-to/install-modules.md": "en-HowTo-Install-Modules",
@@ -83,8 +81,6 @@ FILE_MAP: dict[str, str] = {
     "en/how-to/use-spawner.md": "en-HowTo-Use-Spawner",
     "en/how-to/manage-processflows.md": "en-HowTo-Manage-ProcessFlows",
     "en/how-to/configure-logging.md": "en-HowTo-Configure-Logging",
-    "en/how-to/integrate-ads.md": "en-HowTo-Integrate-Ads",
-    "en/how-to/integrate-analytics.md": "en-HowTo-Integrate-Analytics",
     # ── EN Tutorials ────────────────────────────────────────────────────────
     "en/tutorials/getting-started.md": "en-Tutorial-Getting-Started",
     "en/tutorials/first-game.md": "en-Tutorial-First-Game",
@@ -108,8 +104,6 @@ FILE_MAP: dict[str, str] = {
     "tr/reference/api/logging.md": "tr-Reference-Logging",
     "tr/reference/api/configuration.md": "tr-Reference-Configuration",
     "tr/reference/api/utilities.md": "tr-Reference-Utilities",
-    "tr/reference/api/google-ads.md": "tr-Reference-Google-Ads",
-    "tr/reference/api/game-analytics.md": "tr-Reference-Game-Analytics",
     "tr/reference/api/jsonkit.md": "tr-Reference-JSONKit",
     # ── TR How-to ───────────────────────────────────────────────────────────
     "tr/how-to/install-modules.md": "tr-HowTo-Install-Modules",
@@ -117,8 +111,6 @@ FILE_MAP: dict[str, str] = {
     "tr/how-to/use-spawner.md": "tr-HowTo-Use-Spawner",
     "tr/how-to/manage-processflows.md": "tr-HowTo-Manage-ProcessFlows",
     "tr/how-to/configure-logging.md": "tr-HowTo-Configure-Logging",
-    "tr/how-to/integrate-ads.md": "tr-HowTo-Integrate-Ads",
-    "tr/how-to/integrate-analytics.md": "tr-HowTo-Integrate-Analytics",
     # ── TR Tutorials ────────────────────────────────────────────────────────
     "tr/tutorials/getting-started.md": "tr-Tutorial-Getting-Started",
     "tr/tutorials/first-game.md": "tr-Tutorial-First-Game",
@@ -158,8 +150,6 @@ SIDEBAR_MD = """\
 - [Use the Spawner](en-HowTo-Use-Spawner)
 - [Manage Process Flows](en-HowTo-Manage-ProcessFlows)
 - [Configure Logging](en-HowTo-Configure-Logging)
-- [Integrate Ads](en-HowTo-Integrate-Ads)
-- [Integrate Analytics](en-HowTo-Integrate-Analytics)
 
 **Reference**
 - [App Manager](en-Reference-App-Manager)
@@ -172,8 +162,6 @@ SIDEBAR_MD = """\
 - [Logging](en-Reference-Logging)
 - [Configuration](en-Reference-Configuration)
 - [Utilities](en-Reference-Utilities)
-- [Google Ads](en-Reference-Google-Ads)
-- [Game Analytics](en-Reference-Game-Analytics)
 - [JSONKit](en-Reference-JSONKit)
 
 **Explanation**
@@ -202,8 +190,6 @@ SIDEBAR_MD = """\
 - [Spawner Kullan](tr-HowTo-Use-Spawner)
 - [Process Flow Yönet](tr-HowTo-Manage-ProcessFlows)
 - [Logging Yapılandır](tr-HowTo-Configure-Logging)
-- [Reklam Entegrasyonu](tr-HowTo-Integrate-Ads)
-- [Analitik Entegrasyonu](tr-HowTo-Integrate-Analytics)
 
 **Referans**
 - [App Manager](tr-Reference-App-Manager)
@@ -216,8 +202,6 @@ SIDEBAR_MD = """\
 - [Loglama](tr-Reference-Logging)
 - [Konfigürasyon](tr-Reference-Configuration)
 - [Araçlar](tr-Reference-Utilities)
-- [Google Ads](tr-Reference-Google-Ads)
-- [Game Analytics](tr-Reference-Game-Analytics)
 - [JSONKit](tr-Reference-JSONKit)
 
 **Açıklama**

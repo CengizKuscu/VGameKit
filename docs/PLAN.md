@@ -1,6 +1,6 @@
 # VGameKit Dokümantasyon Planı
 
-> **Son Güncelleme:** 13 Mart 2026
+> **Son Güncelleme:** 25 Aralık 2026
 > **Durum:** Reference tamamlandı — How-to Guides tamamlandı — Tutorials tamamlandı — Explanation tamamlandı
 
 ---
@@ -42,8 +42,6 @@
 - [x] `how-to-guides/use-spawner.md` - Spawner kullanımı
 - [x] `how-to-guides/manage-processflows.md` - ProcessFlows yönetimi
 - [x] `how-to-guides/configure-logging.md` - Logging yapılandırma
-- [x] `how-to-guides/integrate-ads.md` - Google Ads entegrasyonu
-- [x] `how-to-guides/integrate-analytics.md` - GameAnalytics entegrasyonu
 
 ### 3. Reference (API Referansı) - **TAMAMLANDI** ✅
 #### Priority: Yüksek
@@ -60,8 +58,6 @@
 | Logging | `reference/api/logging.md` | ✅ Tamamlandı |
 | Configuration | `reference/api/configuration.md` | ✅ Tamamlandı |
 | Utilities | `reference/api/utilities.md` | ✅ Tamamlandı |
-| Google Ads | `reference/api/google-ads.md` | ✅ Tamamlandı |
-| GameAnalytics | `reference/api/game-analytics.md` | ✅ Tamamlandı |
 | IO/JSON | `reference/api/jsonkit.md` | ✅ Tamamlandı |
 
 ### 4. Explanation (Kavramsal) - **TAMAMLANDI** ✅
@@ -109,9 +105,9 @@ Açıklama...
 ## Sonraki Adımlar
 
 1. ✅ Plan kaydedildi
-2. ✅ Reference dokümanları yazıldı (13 EN + 13 TR)
+2. ✅ Reference dokümanları yazıldı (11 EN + 11 TR)
 3. ⏳ GitHub Wiki ayarlanacak
-4. ✅ How-to Guides yazıldı (7 EN + 7 TR)
+4. ✅ How-to Guides yazıldı (5 EN + 5 TR)
 5. ✅ Tutorials yazıldı (5 EN + 5 TR)
 6. ✅ Explanation yazıldı (5 EN + 5 TR)
 

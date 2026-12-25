@@ -27,7 +27,7 @@ Install VGameKit modules via **Package Manager > + > Add package from Git URL**,
 }
 ```
 
-For JSON persistence, ads, or analytics support add the optional modules as well — see [How to Install VGameKit Modules](../how-to/install-modules.md) for the full list of Git URLs.
+For JSON persistence add the optional IO module as well — see [How to Install VGameKit Modules](../how-to/install-modules.md) for the full list of Git URLs.
 
 ---
 

@@ -9,7 +9,7 @@ VGameKit is a modular Unity game development framework (Unity 6000.3.7f1) built 
 - **UniTask** (v2.5.10) — Async/await for Unity (never use `System.Threading.Tasks.Task`)
 - **MessagePipe** (v1.8.1) — In-process pub/sub messaging
 
-The codebase is organized into four assembly modules: `VGameKit.Runtime` (core), `VGameKit.IO.Runtime` (JSON), `VGameKit.GA.Runtime` (GameAnalytics), and `VGameKit.GoogleAds.Runtime` (ads).
+The codebase is organized into two assembly modules: `VGameKit.Runtime` (core) and `VGameKit.IO.Runtime` (JSON).
 
 ## Commands
 
@@ -24,7 +24,7 @@ dotnet format VGameKit.sln --verify-no-changes
 dotnet format VGameKit.sln
 
 # Wiki validation
-python3 scripts/publish_wiki.py --dry-run  # Expected: 63 pages, 0 errors
+python3 scripts/publish_wiki.py --dry-run  # Expected: 55 pages, 0 errors
 
 # MCP server: rebuild search index (run after docs/en/ changes)
 cd mcp-server && uv run python -m vgamekit_mcp.build_index
@@ -115,9 +115,6 @@ menuManager.OpenMenu(...);
 | Symbol | Purpose |
 |---|---|
 | `GAMEKIT_LOG` | Gates all `GKLog` calls; set for Standalone, manual for mobile |
-| `GA_ENABLED` | Auto-defined by `versionDefines` when GameAnalytics SDK present |
-| `VGameKIT_GA` | Auto-defined by `versionDefines` in VGameKit.Runtime.asmdef |
-| `GOOGLEADS_TESTDEVICE` | Must be added manually per-project for ad testing |
 
 ## Known Bugs
 
@@ -125,7 +122,7 @@ menuManager.OpenMenu(...);
 
 - `AGENTS.md` — authoritative developer/agent handbook (DI examples, code style, pre-PR checklist)
 - `docs/en/` and `docs/tr/` — bilingual documentation (Diátaxis structure). Always update both together for any public API changes.
-- Run `python3 scripts/publish_wiki.py --dry-run` before PRs — must report 63 pages, 0 errors.
+- Run `python3 scripts/publish_wiki.py --dry-run` before PRs — must report 55 pages, 0 errors.
 
 ## Git
 
@@ -137,5 +134,5 @@ menuManager.OpenMenu(...);
 2. `dotnet format VGameKit.sln --verify-no-changes` → no drift
 3. Play Mode smoke test in `SampleScene.unity` → GKLog output visible
 4. Docs updated in both `docs/en/` and `docs/tr/` for any public API changes
-5. `python3 scripts/publish_wiki.py --dry-run` → 63 pages, 0 errors
+5. `python3 scripts/publish_wiki.py --dry-run` → 55 pages, 0 errors
 6. If `docs/en/` changed: `cd mcp-server && uv run python -m vgamekit_mcp.build_index`, then `git add src/vgamekit_mcp/data/`
