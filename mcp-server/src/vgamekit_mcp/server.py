@@ -3,20 +3,21 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+import logging
 from typing import Any
 
 import mcp.types as types
-from mcp.server import Server
-from mcp.server.models import InitializationOptions
+from mcp import MCPError
+from mcp.server import Server, ServerRequestContext
 
 from vgamekit_mcp.docs import (
     DATA_DIR,
-    CATEGORY_MAP,
     DocMeta,
     load_all_docs,
     load_doc_content,
 )
+
+logger = logging.getLogger(__name__)
 
 # Lazy imports — loaded only when semantic search is first used
 _search_module: Any = None
@@ -55,165 +56,212 @@ def _doc_to_dict(doc: DocMeta) -> dict:
     }
 
 
-def create_server() -> Server:
-    server = Server("vgamekit-mcp")
+def _tool_definitions() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="list_docs",
+            description=(
+                "List all available VGameKit documentation pages. "
+                "Optionally filter by Diátaxis category."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "string",
+                        "description": (
+                            "Filter by category: "
+                            "'tutorial' | 'how-to' | 'reference' | 'explanation' | 'home'"
+                        ),
+                    }
+                },
+            },
+        ),
+        types.Tool(
+            name="get_doc",
+            description=(
+                "Retrieve the full markdown content of a specific VGameKit documentation page. "
+                "Accepts the doc_id (e.g. 'reference/api/app-manager') or a short slug "
+                "(e.g. 'app-manager')."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "doc_id": {
+                        "type": "string",
+                        "description": "The doc identifier or short slug.",
+                    }
+                },
+                "required": ["doc_id"],
+            },
+        ),
+        types.Tool(
+            name="search_docs",
+            description=(
+                "Semantically search VGameKit documentation using natural language. "
+                "Returns the most relevant documentation chunks. "
+                "Example queries: 'how do I register a service', "
+                "'cancellation token patterns', 'open a menu'."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Natural language question or keywords.",
+                    },
+                    "top_k": {
+                        "type": "integer",
+                        "description": "Number of results to return (default 5).",
+                        "default": 5,
+                    },
+                    "category": {
+                        "type": "string",
+                        "description": (
+                            "Optional category filter: "
+                            "'tutorial' | 'how-to' | 'reference' | 'explanation'"
+                        ),
+                    },
+                },
+                "required": ["query"],
+            },
+        ),
+        types.Tool(
+            name="search_code_patterns",
+            description=(
+                "Find canonical VGameKit C# code patterns for a specific task. "
+                "Searches only code blocks extracted from documentation. "
+                "Example tasks: 'register a singleton service', "
+                "'create a process flow', 'subscribe to an event'."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "task": {
+                        "type": "string",
+                        "description": "What you want to do in C#.",
+                    },
+                    "top_k": {
+                        "type": "integer",
+                        "description": "Number of results to return (default 3).",
+                        "default": 3,
+                    },
+                },
+                "required": ["task"],
+            },
+        ),
+        types.Tool(
+            name="get_known_bugs",
+            description=(
+                "Return the list of known bugs and anti-patterns in VGameKit. "
+                "Useful during code review and code generation to avoid propagating known issues."
+            ),
+            input_schema={
+                "type": "object",
+                "properties": {},
+            },
+        ),
+    ]
 
-    # ──────────────────────────────────────────────
-    # RESOURCES
-    # ──────────────────────────────────────────────
 
-    @server.list_resources()
-    async def list_resources() -> list[types.Resource]:
-        docs = _get_docs()
-        return [
+# ──────────────────────────────────────────────
+# RESOURCES (mcp >= 2: on_* handlers returning result models)
+# ──────────────────────────────────────────────
+
+
+async def _handle_list_resources(
+    ctx: ServerRequestContext,
+    params: types.PaginatedRequestParams | None,
+) -> types.ListResourcesResult:
+    docs = _get_docs()
+    return types.ListResourcesResult(
+        resources=[
             types.Resource(
                 uri=f"vgamekit://docs/{doc.doc_id}",
                 name=doc.title,
                 description=doc.summary or doc.category,
-                mimeType="text/markdown",
+                mime_type="text/markdown",
             )
             for doc in docs
         ]
+    )
 
-    @server.read_resource()
-    async def read_resource(uri: str) -> str:  # type: ignore[override]
-        # uri format: vgamekit://docs/{doc_id}
-        prefix = "vgamekit://docs/"
-        if not uri.startswith(prefix):
-            raise ValueError(f"Unknown URI: {uri}")
-        doc_id = uri[len(prefix):]
-        content = load_doc_content(doc_id)
-        if content is None:
-            raise ValueError(f"Doc not found: {doc_id}")
-        return content
 
-    # ──────────────────────────────────────────────
-    # TOOLS
-    # ──────────────────────────────────────────────
-
-    @server.list_tools()
-    async def list_tools() -> list[types.Tool]:
-        return [
-            types.Tool(
-                name="list_docs",
-                description=(
-                    "List all available VGameKit documentation pages. "
-                    "Optionally filter by Diátaxis category."
-                ),
-                inputSchema={
-                    "type": "object",
-                    "properties": {
-                        "category": {
-                            "type": "string",
-                            "description": (
-                                "Filter by category: "
-                                "'tutorial' | 'how-to' | 'reference' | 'explanation' | 'home'"
-                            ),
-                        }
-                    },
-                },
-            ),
-            types.Tool(
-                name="get_doc",
-                description=(
-                    "Retrieve the full markdown content of a specific VGameKit documentation page. "
-                    "Accepts the doc_id (e.g. 'reference/api/app-manager') or a short slug "
-                    "(e.g. 'app-manager')."
-                ),
-                inputSchema={
-                    "type": "object",
-                    "properties": {
-                        "doc_id": {
-                            "type": "string",
-                            "description": "The doc identifier or short slug.",
-                        }
-                    },
-                    "required": ["doc_id"],
-                },
-            ),
-            types.Tool(
-                name="search_docs",
-                description=(
-                    "Semantically search VGameKit documentation using natural language. "
-                    "Returns the most relevant documentation chunks. "
-                    "Example queries: 'how do I register a service', "
-                    "'cancellation token patterns', 'open a menu'."
-                ),
-                inputSchema={
-                    "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "Natural language question or keywords.",
-                        },
-                        "top_k": {
-                            "type": "integer",
-                            "description": "Number of results to return (default 5).",
-                            "default": 5,
-                        },
-                        "category": {
-                            "type": "string",
-                            "description": (
-                                "Optional category filter: "
-                                "'tutorial' | 'how-to' | 'reference' | 'explanation'"
-                            ),
-                        },
-                    },
-                    "required": ["query"],
-                },
-            ),
-            types.Tool(
-                name="search_code_patterns",
-                description=(
-                    "Find canonical VGameKit C# code patterns for a specific task. "
-                    "Searches only code blocks extracted from documentation. "
-                    "Example tasks: 'register a singleton service', "
-                    "'create a process flow', 'subscribe to an event'."
-                ),
-                inputSchema={
-                    "type": "object",
-                    "properties": {
-                        "task": {
-                            "type": "string",
-                            "description": "What you want to do in C#.",
-                        },
-                        "top_k": {
-                            "type": "integer",
-                            "description": "Number of results to return (default 3).",
-                            "default": 3,
-                        },
-                    },
-                    "required": ["task"],
-                },
-            ),
-            types.Tool(
-                name="get_known_bugs",
-                description=(
-                    "Return the list of known bugs and anti-patterns in VGameKit. "
-                    "Useful during code review and code generation to avoid propagating known issues."
-                ),
-                inputSchema={
-                    "type": "object",
-                    "properties": {},
-                },
-            ),
+async def _handle_read_resource(
+    ctx: ServerRequestContext,
+    params: types.ReadResourceRequestParams,
+) -> types.ReadResourceResult:
+    uri = params.uri
+    # uri format: vgamekit://docs/{doc_id}
+    prefix = "vgamekit://docs/"
+    if not uri.startswith(prefix):
+        raise MCPError(types.INVALID_PARAMS, f"Unknown URI: {uri}")
+    doc_id = uri[len(prefix):]
+    content = load_doc_content(doc_id)
+    if content is None:
+        raise MCPError(types.INVALID_PARAMS, f"Doc not found: {doc_id}")
+    return types.ReadResourceResult(
+        contents=[
+            types.TextResourceContents(
+                uri=uri,
+                mime_type="text/markdown",
+                text=content,
+            )
         ]
+    )
 
-    @server.call_tool()
-    async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
+
+# ──────────────────────────────────────────────
+# TOOLS (mcp >= 2: on_* handlers returning result models)
+# ──────────────────────────────────────────────
+
+
+async def _handle_list_tools(
+    ctx: ServerRequestContext,
+    params: types.PaginatedRequestParams | None,
+) -> types.ListToolsResult:
+    return types.ListToolsResult(tools=_tool_definitions())
+
+
+async def _handle_call_tool(
+    ctx: ServerRequestContext,
+    params: types.CallToolRequestParams,
+) -> types.CallToolResult:
+    name = params.name
+    arguments = params.arguments or {}
+    try:
         if name == "list_docs":
-            return await _tool_list_docs(arguments)
-        if name == "get_doc":
-            return await _tool_get_doc(arguments)
-        if name == "search_docs":
-            return await _tool_search_docs(arguments)
-        if name == "search_code_patterns":
-            return await _tool_search_code_patterns(arguments)
-        if name == "get_known_bugs":
-            return await _tool_get_known_bugs()
-        raise ValueError(f"Unknown tool: {name}")
+            content = await _tool_list_docs(arguments)
+        elif name == "get_doc":
+            content = await _tool_get_doc(arguments)
+        elif name == "search_docs":
+            content = await _tool_search_docs(arguments)
+        elif name == "search_code_patterns":
+            content = await _tool_search_code_patterns(arguments)
+        elif name == "get_known_bugs":
+            content = await _tool_get_known_bugs()
+        else:
+            return types.CallToolResult(
+                content=[types.TextContent(type="text", text=f"Unknown tool: {name}")],
+                is_error=True,
+            )
+    except Exception as exc:  # tool failures stay LLM-visible as error results (v1 behaviour)
+        logger.exception("tool '%s' failed", name)
+        return types.CallToolResult(
+            content=[types.TextContent(type="text", text=str(exc))],
+            is_error=True,
+        )
+    return types.CallToolResult(content=content)
 
-    return server
+
+def create_server() -> Server:
+    return Server(
+        "vgamekit-mcp",
+        on_list_resources=_handle_list_resources,
+        on_read_resource=_handle_read_resource,
+        on_list_tools=_handle_list_tools,
+        on_call_tool=_handle_call_tool,
+    )
 
 
 # ──────────────────────────────────────────────

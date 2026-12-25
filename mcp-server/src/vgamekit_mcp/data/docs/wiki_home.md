@@ -26,8 +26,6 @@ See [How to Install Modules](how-to/install-modules.md) to get started.
 | [Use the Spawner](how-to/use-spawner.md) | Pool registration and spawn/recycle |
 | [Manage Process Flows](how-to/manage-processflows.md) | Create, chain, cancel flows |
 | [Configure Logging](how-to/configure-logging.md) | GKLog + compile symbols |
-| [Integrate Ads](how-to/integrate-ads.md) | Google Mobile Ads setup |
-| [Integrate Analytics](how-to/integrate-analytics.md) | GameAnalytics setup |
 
 ## Reference
 
@@ -43,8 +41,6 @@ See [How to Install Modules](how-to/install-modules.md) to get started.
 | [Logging](reference/api/logging.md) | GKLog / LogState |
 | [Configuration](reference/api/configuration.md) | GKConfig |
 | [Utilities](reference/api/utilities.md) | MatrixId and helpers |
-| [Google Ads](reference/api/google-ads.md) | GoogleMobileAdsController |
-| [Game Analytics](reference/api/game-analytics.md) | GA_Initialization |
 | [JSONKit](reference/api/jsonkit.md) | JSonKit |
 
 ## Explanation

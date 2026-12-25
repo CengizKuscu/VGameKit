@@ -48,14 +48,6 @@
     "code_language": "csharp"
   },
   {
-    "chunk_id": "explanation/project-structure#code0",
-    "doc_id": "explanation/project-structure",
-    "title": "Explanation: Project Structure",
-    "category": "explanation",
-    "heading": "",
-    "code_language": "json"
-  },
-  {
     "chunk_id": "explanation/project-structure#code1",
     "doc_id": "explanation/project-structure",
     "title": "Explanation: Project Structure",
@@ -216,92 +208,12 @@
     "code_language": "json"
   },
   {
-    "chunk_id": "how-to/install-modules#code4",
+    "chunk_id": "how-to/install-modules#code2",
     "doc_id": "how-to/install-modules",
     "title": "How to Install VGameKit Modules",
     "category": "how-to",
     "heading": "",
     "code_language": "json"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code0",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "text"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code1",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code2",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code3",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code4",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-ads#code5",
-    "doc_id": "how-to/integrate-ads",
-    "title": "How to Integrate Google Ads",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-analytics#code0",
-    "doc_id": "how-to/integrate-analytics",
-    "title": "How to Integrate GameAnalytics",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "text"
-  },
-  {
-    "chunk_id": "how-to/integrate-analytics#code1",
-    "doc_id": "how-to/integrate-analytics",
-    "title": "How to Integrate GameAnalytics",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-analytics#code2",
-    "doc_id": "how-to/integrate-analytics",
-    "title": "How to Integrate GameAnalytics",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "how-to/integrate-analytics#code3",
-    "doc_id": "how-to/integrate-analytics",
-    "title": "How to Integrate GameAnalytics",
-    "category": "how-to",
-    "heading": "",
-    "code_language": "csharp"
   },
   {
     "chunk_id": "how-to/manage-processflows#code0",
@@ -547,134 +459,6 @@
     "chunk_id": "reference/api/configuration#code6",
     "doc_id": "reference/api/configuration",
     "title": "GKConfig — Configuration Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/game-analytics#code0",
-    "doc_id": "reference/api/game-analytics",
-    "title": "GameAnalytics Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/game-analytics#code2",
-    "doc_id": "reference/api/game-analytics",
-    "title": "GameAnalytics Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/game-analytics#code3",
-    "doc_id": "reference/api/game-analytics",
-    "title": "GameAnalytics Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code0",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code1",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code3",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code5",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code7",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code8",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code9",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code10",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code13",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code14",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code15",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "text"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code16",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
-    "category": "reference",
-    "heading": "",
-    "code_language": "csharp"
-  },
-  {
-    "chunk_id": "reference/api/google-ads#code17",
-    "doc_id": "reference/api/google-ads",
-    "title": "Google Mobile Ads Reference",
     "category": "reference",
     "heading": "",
     "code_language": "csharp"

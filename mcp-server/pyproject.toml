@@ -4,16 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vgamekit-mcp"
-version = "0.1.2"
+version = "0.1.3"
 description = "MCP server for VGameKit — searchable docs and tools for Unity game development"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 keywords = ["unity", "gamekit", "mcp", "documentation", "game-development"]
 dependencies = [
-    "mcp>=1.0.0",
-    "sentence-transformers>=3.0.0",
-    "numpy>=1.26.0",
+    "mcp>=2.4.1",
+    "sentence-transformers>=6.3.0",
+    "numpy>=2.4.4",
 ]
 
 [project.scripts]
